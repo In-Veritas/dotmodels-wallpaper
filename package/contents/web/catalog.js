@@ -1,0 +1,19 @@
+Ocean.ids = [
+  "blue",
+  "right",
+  "humpback",
+  "vaquita",
+  "orca",
+  "emperor-family",
+  "pike",
+  "clownfish-darwin-pair",
+  "insulin",
+  "human-myoglobin",
+  "whale-myoglobin",
+  "rvfv-nucleoprotein",
+  "hantaan-gn",
+  "whale-shark",
+  "euphyllia-glabrescens",
+  "pumping-xenia",
+  "corallium-rubrum"
+];

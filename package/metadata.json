@@ -1,0 +1,14 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Id": "com.gabrielverite.dotmodels",
+    "Name": "Dotmodels",
+    "Authors": [{"Name": "Gabriel Vérité"}],
+    "Website": "https://gabrielverite.com",
+    "Icon": "preferences-desktop-wallpaper",
+    "Description": "Marine life and proteins in motion",
+    "Version": "1.0.0",
+    "EnabledByDefault": true
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}
