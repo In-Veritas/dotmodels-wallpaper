@@ -11,8 +11,8 @@ WallpaperItem {
     Scene {
         anchors.fill: parent
         desktopInput: true
-        Component.onCompleted: console.info("Dotmodels desktop",width,height, "paused", paused)
-        onPausedChanged: console.debug("Dotmodels paused", paused)
+        Component.onCompleted: console.info("Dotmodels desktop",width,height, "covered", paused)
+        onPausedChanged: console.debug("Dotmodels covered", paused)
         query: "?offset=" + Epoch.offset
         paused: windows.covered || !visible
     }

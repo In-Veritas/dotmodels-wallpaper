@@ -39,7 +39,11 @@ Ocean.receive=(id,b64)=>{
   for(const ratio of [16/9,21/9,9/16,1,16/10]) {
     const matrix=Ocean.project(m.fit,ratio);
     const edge=Math.max(...b.map((v,i)=>Math.abs(v*matrix[(i%2)*5]-matrix[8+i%2])));
-    assert(edge<=.989 && edge>.88,id+' '+ratio+' '+edge);
+    assert(edge<=.87 && edge>.79,id+' '+ratio+' '+edge);
+    const rotated=Ocean.measure(rig.positions,Ocean.view(m,3,1,.25));
+    const manual=Ocean.project(rotated,ratio);
+    const span=Math.max((rotated[2]-rotated[0])*manual[0],(rotated[3]-rotated[1])*manual[5]);
+    assert(Math.abs(span/2-.85)<1e-6);
   }
   console.log('PASS',id,m.pointCount);
 };

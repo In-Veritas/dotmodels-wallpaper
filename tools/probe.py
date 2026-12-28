@@ -54,12 +54,13 @@ def probe(root,args):
     view.show()
     if args==['gallery']:
         gallery()
-    elif args==['test']:
+    elif args in (['test'],['test-pause']):
         # Pin the start to the middle of a slot to avoid a real clock
         # boundary during this short test.
         import time
         offset=int(time.time()*1000)%300000-30000
-        item.setProperty('query','?offset='+str(offset))
+        policy='pauseWhenCovered&' if args==['test-pause'] else ''
+        item.setProperty('query','?'+policy+'offset='+str(offset))
         for delay,fn in [(1100,item.stats),(1800,drag),(2600,item.stats),(2700,lambda:item.setProperty('suspended',True)),
                          (3000,item.stats),(3150,item.advance),(3700,item.stats),(3850,lambda:item.setProperty('suspended',False)),
                          (5000,item.stats),(6000,app.quit)]:
@@ -72,10 +73,14 @@ def probe(root,args):
     app.exec()
     view.setSource(QUrl())
     qInstallMessageHandler(None)
-    if args==['test']:
+    if args in (['test'],['test-pause']):
         a,b,c,d,e=reports
+        print("Measured FPS",round(1000*(b['frames']-a['frames'])/(b['time']-a['time']),1))
         assert b['frames']>a['frames'] and b['yaw']!=0 and b['zoom']>1
-        assert not c['playing'] and c['frames']==d['frames']
+        if args==['test-pause']:
+            assert not c['playing'] and c['frames']==d['frames']
+        else:
+            assert c['playing'] and d['frames']>c['frames']
         assert e['playing'] and e['current']==a['current']+1 and e['id']!=a['id']
         assert e['zoom']==1 and e['yaw']==0
     if args==['gallery']:

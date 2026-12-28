@@ -8,6 +8,10 @@
   const offset=Number(options.get('offset'))||0;
   let renderer=O.renderer(gl),model,rig,current=-1,pending=false,covered=false;
   let yaw=0,pitch=0,zoom=1,frames=0,alarm=0,frame=0,started=0,lost=false;
+  // Plasma reports maximization even for see-through windows.
+  const pauseWhenCovered=false;
+  const frameMs=1000/30;
+  let nextTick=0;
   const active=()=>!covered&&!document.hidden&&!lost;
   const clock=()=>O.slot(O.ids,Date.now()-offset);
   const resize=()=>{
@@ -54,6 +58,7 @@
       yaw=pitch=0; zoom=1;
       current=slot.index;
       started=performance.now();
+      nextTick=0;
       pending=false;
       tick();
       console.info('Ready',m.id,canvas.width,canvas.height,'WebGL2',gl.getError());
@@ -65,16 +70,26 @@
   }
   function stop() {
     clearTimeout(alarm); cancelAnimationFrame(frame);
+    nextTick=0;
   }
   function wake() {
     stop();
     if(active()&&!pending)tick();
   }
-  function tick() {
+  // Pace against the display clock, keeping the deadline independent of
+  // the time spent updating the rig. Skip missed frames after a long stall.
+  function animate(now) {
+    if(!active())return;
+    if(now+1<nextTick) {
+      frame=requestAnimationFrame(animate);
+      return;
+    }
+    tick(now);
+  }
+  function tick(now=performance.now()) {
     if(pending||lost)return;
     const slot=clock();
     if(current!==slot.index) {change(slot);return;}
-    const begin=performance.now();
     const t=slot.age;
     const age=options.has('still')||!active()?20:(performance.now()-started)/1000+.25;
     rig.update(t);
@@ -85,11 +100,14 @@
     renderer.draw(model,rig,t,age,slot.opacity,v,projection,zoom);
     frames++;
     if(!active()||options.has('still'))return;
-    const fps=model.coral?15:20;
-    alarm=setTimeout(()=>{frame=requestAnimationFrame(tick);},
-      Math.max(0,1000/fps-(performance.now()-begin)-6));
+    nextTick=(nextTick && now-nextTick<frameMs ? nextTick : now)+frameMs;
+    frame=requestAnimationFrame(animate);
   }
   O.covered=value=>{
+    if(!pauseWhenCovered && !options.has('pauseWhenCovered')) {
+      if(value)console.info('Continuing playback behind window',Math.round(1000/frameMs),'fps target');
+      return;
+    }
     if(covered===value)return;
     covered=value;
     wake();
@@ -101,7 +119,7 @@
     zoom=Math.max(.4,Math.min(4,zoom*Math.exp(w*.0014)));
   };
   O.reset=()=>{yaw=pitch=0;zoom=1;};
-  O.stats=()=>JSON.stringify({frames,current,id:model?.id,playing:active(),yaw,pitch,zoom});
+  O.stats=()=>JSON.stringify({frames,time:performance.now(),current,id:model?.id,playing:active(),yaw,pitch,zoom});
   canvas.addEventListener('pointerdown',e=>canvas.setPointerCapture(e.pointerId));
   canvas.addEventListener('pointermove',e=>{if(e.buttons===1)O.move(e.movementX,e.movementY,0);});
   canvas.addEventListener('wheel',e=>O.move(0,0,-e.deltaY));

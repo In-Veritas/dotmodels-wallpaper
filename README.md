@@ -39,9 +39,9 @@ Desktop gestures depend on the Plasma containment and any configured shortcuts. 
 
 ## Playback
 
-Each five-minute slot contains a slow point reveal and a six-second fade at the end. All 17 models play in shuffled order before the next round starts. Screens use the same clock. A screen with a maximized or full-screen window pauses drawing. Smaller windows leave the animation running. Upon waking, each screen goes directly to the current slot, skipping any elapsed slots. The scene uses one model at a time, targets 20 frames per second for swimmers and proteins and 15 for corals, and caps the canvas at about 2.07 megapixels per display.
+Each five-minute slot contains a slow point reveal and a six-second fade at the end. All 17 models play in shuffled order before the next round starts. Screens use the same clock. Playback continues behind maximized and full-screen windows, including transparent terminals. This uses more power than pausing behind opaque windows. To opt back into per-screen pausing, set `pauseWhenCovered` to `true` in `package/contents/web/wallpaper.js` and reinstall. After a pause the screen goes directly to the current slot. The scene uses one model at a time, targets 30 frames per second and caps the canvas at about 2.07 megapixels per display.
 
-The framing is sampled over each motion cycle, including lunges and fin movements. The molecular models rotate as their parts move. Their motion is illustrative. Protein coordinates come from the Protein Data Bank entries [1MSO](https://www.rcsb.org/structure/1MSO), [3RGK](https://www.rcsb.org/structure/3RGK), [1A6M](https://www.rcsb.org/structure/1A6M), [3LYF](https://www.rcsb.org/structure/3LYF) and [5OPG](https://www.rcsb.org/structure/5OPG).
+The framing is sampled over each motion cycle, including lunges and fin movements. The automatic camera fits the whole motion into the central 85% of the screen, with about 7.5% clearance at each end of the limiting dimension. The molecular models rotate as their parts move. Their motion is illustrative. Protein coordinates come from the Protein Data Bank entries [1MSO](https://www.rcsb.org/structure/1MSO), [3RGK](https://www.rcsb.org/structure/3RGK), [1A6M](https://www.rcsb.org/structure/1A6M), [3LYF](https://www.rcsb.org/structure/3LYF) and [5OPG](https://www.rcsb.org/structure/5OPG).
 
 ## Portable web version
 
@@ -55,6 +55,7 @@ All assets are included. From a repository checkout, use Node 22 or newer for th
 node tests/geometry.cjs
 python3 -m unittest discover tests
 python3 desktop.py probe test
+python3 desktop.py probe test-pause
 python3 desktop.py probe gallery
 python3 tools/pack.py
 ```
