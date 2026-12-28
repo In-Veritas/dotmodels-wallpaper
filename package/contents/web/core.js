@@ -67,7 +67,7 @@ window.Ocean = (() => {
   function project(b,aspect,zoom=1) {
     // Reserve space on both sides of the full motion envelope for the
     // point radii and the desktop panel. Apply manual zoom afterwards.
-    const margin=.075;
+    const margin=.1175;
     const sx=2*(1-2*margin)*zoom/Math.max(b[2]-b[0],(b[3]-b[1])*aspect),sy=sx*aspect;
     const ox=sx*(b[0]+b[2])/2,oy=sy*(b[1]+b[3])/2;
     return new Float32Array([sx,0,0,0, 0,sy,0,0, ox,oy,-1.25,-1, 0,0,-9,0]);
