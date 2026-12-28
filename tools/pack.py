@@ -19,3 +19,16 @@ with zipfile.ZipFile(web, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
         if f.is_file():
             archive.write(f, arcname=f.relative_to(source))
 print(linux, web, sep='\n')
+
+# Python accepts a ZIP with a shebang directly. Only the plugin and launcher
+# belong in this download. Documentation and previews live in the tarball.
+installer = out/(prefix+'.pyz')
+installer.write_bytes(b'#!/usr/bin/env python3\n')
+with zipfile.ZipFile(installer, 'a', compression=zipfile.ZIP_DEFLATED) as archive:
+    archive.write(root/'tools/launcher.py', '__main__.py')
+    archive.write(root/'desktop.py', 'desktop.py')
+    for f in sorted((root/'package').rglob('*')):
+        if f.is_file():
+            archive.write(f, arcname=f.relative_to(root))
+installer.chmod(0o755)
+print(installer)

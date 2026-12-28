@@ -14,6 +14,18 @@ J’ai créé les premiers de ces nuages de points pour [Dotmodels](https://gith
 
 Il vous faut Python 3, l’outil en ligne de commande D-Bus de Qt 6, Qt WebEngine pour QML, le gestionnaire de tâches de Plasma et un pilote graphique compatible avec WebGL 2. Le fond d’écran a été testé sous Plasma 6.6.7 avec Wayland et un processeur graphique Intel.
 
+### Installation en un seul fichier
+
+[Téléchargez dotmodels-wallpaper.pyz](https://github.com/In-Veritas/dotmodels-wallpaper/releases/latest/download/dotmodels-wallpaper.pyz). Ouvrez un terminal dans le dossier du téléchargement et lancez la commande suivante.
+
+```sh
+python3 dotmodels-wallpaper.pyz
+```
+
+Sélectionnez **Installer ou mettre à jour** dans la fenêtre KDE. Si KDialog est indisponible, tapez **1** dans le terminal. Utilisez votre compte habituel. Aucune extraction, installation de Git ou élévation de privilèges n’est nécessaire. Gardez ce fichier pour pouvoir rétablir votre fond d’écran précédent.
+
+### Depuis le code source
+
 Ouvrez un terminal dans votre session Plasma et exécutez les commandes suivantes.
 
 ```sh
@@ -64,9 +76,13 @@ L’animation continue derrière les fenêtres maximisées ou en plein écran, c
 
 ## Retrouver son fond d’écran
 
+Relancez le programme et choisissez **Rétablir le fond d’écran précédent**, ou exécutez la commande suivante
+
 ```sh
-python3 desktop.py restore
+python3 dotmodels-wallpaper.pyz restore
 ```
+
+Depuis le code source, utilisez `python3 desktop.py restore`.
 
 Cette commande rétablit le fond d’écran précédent sur les bureaux actifs qui utilisent encore Dotmodels. Le module reste installé et les fonds d’écran que vous avez choisis manuellement entre-temps sont conservés.
 
@@ -95,7 +111,7 @@ python3 desktop.py probe gallery
 python3 tools/pack.py
 ```
 
-La galerie enregistre les aperçus dans `.work/`. Le script de distribution crée une archive pour Plasma et un ZIP pour la version web dans `build/`. Les autres applications de fond d’écran doivent prendre en charge les fichiers HTML locaux, WebGL 2 et la décompression gzip en flux. La gestion des gestes et de la visibilité dépend de l’application.
+La galerie enregistre les aperçus dans `.work/`. Le script de distribution crée le programme d’installation, une archive pour Plasma et un ZIP pour la version web dans `build/`. Les autres applications de fond d’écran doivent prendre en charge les fichiers HTML locaux, WebGL 2 et la décompression gzip en flux. La gestion des gestes et de la visibilité dépend de l’application.
 
 Pour régénérer les modèles depuis une copie locale du site In:Veritas, exécutez `node tools/import.cjs ../in-veritas`. Conservez les scripts d’animation de ce dépôt.
 

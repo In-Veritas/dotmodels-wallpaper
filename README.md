@@ -14,6 +14,18 @@ I built the first of these point clouds for [Dotmodels](https://github.com/In-Ve
 
 You need Python 3, the Qt 6 D-Bus command line tool, Qt WebEngine for QML, the Plasma task manager and a graphics driver with WebGL 2 support. Tested on Plasma 6.6.7 under Wayland with Intel graphics.
 
+### Single-file installer
+
+[Download dotmodels-wallpaper.pyz](https://github.com/In-Veritas/dotmodels-wallpaper/releases/latest/download/dotmodels-wallpaper.pyz). In a terminal, open the folder where you saved it and run
+
+```sh
+python3 dotmodels-wallpaper.pyz
+```
+
+Choose **Install or update** in the KDE dialog or press **1** in the terminal if KDialog is unavailable. Use your regular desktop account. No extraction, Git checkout or administrator access is required. Keep this file to restore the previous wallpaper later.
+
+### From source
+
 Run these commands in a terminal in your Plasma session.
 
 ```sh
@@ -64,9 +76,13 @@ Playback continues behind maximized and full-screen windows, which is useful wit
 
 ## Restore your wallpaper
 
+Open the installer again and choose **Restore previous wallpaper**, or run
+
 ```sh
-python3 desktop.py restore
+python3 dotmodels-wallpaper.pyz restore
 ```
+
+From source, use `python3 desktop.py restore`.
 
 This restores the previous wallpaper on active desktops still using Dotmodels. It leaves the plugin installed and respects any wallpaper you chose manually in the meantime.
 
@@ -95,7 +111,7 @@ python3 desktop.py probe gallery
 python3 tools/pack.py
 ```
 
-The gallery writes to `.work/`. The packer creates a Plasma archive and a portable web ZIP in `build/`. Other desktop hosts need local HTML, WebGL 2 and gzip decompression streams. Input and visibility detection depend on the host.
+The gallery writes to `.work/`. The packer creates the single-file installer, a Plasma archive and a portable web ZIP in `build/`. Other desktop hosts need local HTML, WebGL 2 and gzip decompression streams. Input and visibility detection depend on the host.
 
 To rebuild the included assets from a local In:Veritas checkout, run `node tools/import.cjs ../in-veritas`. Keep the animation rigs from this repository.
 
