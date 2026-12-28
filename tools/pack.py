@@ -11,7 +11,7 @@ linux = out/(prefix+'-plasma6.tar.gz')
 web = out/(prefix+'-web.zip')
 
 with tarfile.open(linux, 'w:gz') as archive:
-    for source in ['README.md','docs','desktop.py','package','tools/probe.py','tests/Preview.qml']:
+    for source in ['README.md','README.fr.md','docs','desktop.py','package','tools/probe.py','tests/Preview.qml']:
         archive.add(root/source, arcname=prefix+'/'+source)
 with zipfile.ZipFile(web, 'w', compression=zipfile.ZIP_DEFLATED) as archive:
     source = root/'package/contents/web'

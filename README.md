@@ -1,55 +1,90 @@
 # Dotmodels Wallpaper
 
-Whales, fish, corals and proteins, rendered as moving points on a black desktop. No labels, menus or network requests. The animation uses the models and motion from [In:Veritas](https://gabrielverite.com) and [Dotmodels](https://github.com/In-Veritas/dotmodels).
+**English** · [Français](README.fr.md) &nbsp; | &nbsp; [Install](#install-on-kde-plasma-6) · [Controls](#controls) · [Restore](#restore-your-wallpaper)
 
-<img src="docs/blue.png" width="49%" alt="Blue whale"> <img src="docs/insulin.png" width="49%" alt="Insulin">
+A live wallpaper for **KDE Plasma 6**. Watch a blue whale swim across your desktop, turn it around with your mouse, then let it dissolve into the next model.
 
-## Install on Linux with KDE Plasma 6
+![A blue whale fades out as an orca takes shape, followed by a feeding whale shark](docs/swimmers.gif)
 
-Extract the Plasma archive and run these commands from the extracted directory, in a terminal in your own Plasma session.
+*Blue whale → orca → whale shark. The previews speed up the transitions. On your desktop, the model changes every five minutes.*
+
+I built the first of these point clouds for [Dotmodels](https://github.com/In-Veritas/dotmodels) and put them on [my website](https://gabrielverite.com). This version leaves just the models and a few drifting particles. Everything runs locally, including the 3D animation.
+
+## Install on KDE Plasma 6
+
+You need Python 3, the Qt 6 D-Bus command line tool, Qt WebEngine for QML, the Plasma task manager and a graphics driver with WebGL 2 support. Tested on Plasma 6.6.7 under Wayland with Intel graphics.
+
+Run these commands in a terminal in your Plasma session.
 
 ```sh
+git clone https://github.com/In-Veritas/dotmodels-wallpaper.git
+cd dotmodels-wallpaper
 python3 desktop.py status
 python3 desktop.py install
 ```
 
-The installer uses Python 3, the Qt 6 D-Bus command line tool and Plasma 6. The wallpaper requires Qt 6 WebEngine for QML, the Plasma task manager and WebGL 2. On Debian family systems, look for the package named `qml6-module-qtwebengine` if the WebEngine module is missing. Installation is per user and requires no server, system service or administrator access. Tested on Plasma 6.6.7 and Wayland with Intel graphics.
+If you prefer, [download the ZIP](https://github.com/In-Veritas/dotmodels-wallpaper/archive/refs/heads/main.zip), extract it and run the two Python commands inside the extracted folder.
 
-The installer activates all currently attached screens on the current activity. Run it again after connecting another monitor if needed. To select a single screen manually after installation, choose **Dotmodels** in Plasma's desktop wallpaper settings.
+The installer saves your previous wallpaper and activates Dotmodels on every connected screen in the current activity. It installs only for your user. You can run it again after connecting another monitor. All models are included, so there's nothing to build.
 
-To return to the previous wallpaper, run
+**Try it first.** Open [`package/contents/web/index.html`](package/contents/web/index.html) from your local copy in a WebGL 2 browser. Keep the surrounding files together. No server is required.
+
+## Controls
+
+Use an empty area of the desktop. Holding Shift leaves ordinary desktop gestures available to Plasma.
+
+| Action | Plasma | Browser |
+| --- | --- | --- |
+| Rotate | Shift + left drag | Left drag |
+| Zoom | Shift + scroll | Scroll |
+| Reset the camera | Shift + double-click | Double-click |
+
+Each model starts with a fresh camera. The automatic framing accounts for the full movement, including a pike's lunge or the arc of a whale's tail. Manual zoom lets you move in closer.
+
+## From reefs to proteins
+
+![Two clownfish give way to a Dragon Soul torch coral, then insulin appears and its chains gain colour](docs/detail.gif)
+
+*Darwin clownfish → Dragon Soul torch coral → insulin.*
+
+The collection includes **17 scenes**. Each round plays them all in a shuffled order. The screens share a clock, so they stay in sync even after a pause.
+
+- **Marine mammals** · Blue whale, southern right whale, humpback whale, vaquita and orca.
+- **Fish** · Whale shark, northern pike, a pair of Darwin clownfish and a group of adult and juvenile emperor angelfish.
+- **Corals** · Dragon Soul torch coral, pulsing Xenia and Mediterranean red coral.
+- **Proteins** · Insulin [1MSO](https://www.rcsb.org/structure/1MSO), human myoglobin variant [3RGK](https://www.rcsb.org/structure/3RGK), sperm whale myoglobin [1A6M](https://www.rcsb.org/structure/1A6M), Rift Valley fever virus nucleoprotein [3LYF](https://www.rcsb.org/structure/3LYF) and Hantaan virus Gn ectodomain [5OPG](https://www.rcsb.org/structure/5OPG).
+
+The protein coordinates come from the Protein Data Bank. Their motion is an artistic interpretation of flexibility. It should not be used as molecular dynamics data.
+
+## Performance
+
+The renderer draws one model per screen, targets **30 FPS** and limits each canvas to about 2.07 megapixels. The model fades over the final six seconds of its slot. A wave of points then draws the next one.
+
+Playback continues behind maximized and full-screen windows, which is useful with a transparent terminal. To save power, set `pauseWhenCovered` to `true` in [wallpaper.js](package/contents/web/wallpaper.js) and run the installer again. When a screen becomes visible, it picks up the current model.
+
+## Restore your wallpaper
 
 ```sh
 python3 desktop.py restore
 ```
 
-Restore changes only active desktops that still use Dotmodels. It leaves the plugin installed. The previous plugin IDs and a safety copy of the original Plasma configuration stay under `~/.local/state/dotmodels-wallpaper/`. The installer respects XDG data, state and config directories. The private configuration copy stays outside this repository. Do not publish that folder. Each update keeps the prior plugin directory in the same backup location.
+This restores the previous wallpaper on active desktops still using Dotmodels. It leaves the plugin installed and respects any wallpaper you chose manually in the meantime.
 
-## Controls
+<details>
+<summary>Backups and troubleshooting</summary>
 
-Use the following gestures on a clear part of the desktop. Plasma keeps its ordinary mouse gestures.
+The default backup directory is `~/.local/state/dotmodels-wallpaper/`. It holds the previous plugin IDs, the initial Plasma configuration and earlier plugin versions. Keep this folder private. The installer respects XDG directory settings.
 
-| Gesture | Result |
-| --- | --- |
-| Shift + left drag | Rotate |
-| Shift + mouse wheel | Zoom |
-| Shift + double-click | Reset the camera |
+- Run `python3 desktop.py logs` to inspect recent Plasma messages. A successful launch shows the model, canvas size and `WebGL2 0`.
+- If Qt WebEngine is missing on Debian or Ubuntu, check for `qml6-module-qtwebengine`.
+- If Shift gestures do nothing, check for conflicting desktop shortcuts.
 
-Desktop gestures depend on the Plasma containment and any configured shortcuts. The camera resets with each new model. Manual zoom can intentionally exceed the frame.
+</details>
 
-## Playback
+<details>
+<summary>Tests and distribution packages</summary>
 
-Each five-minute slot contains a slow point reveal and a six-second fade at the end. All 17 models play in shuffled order before the next round starts. Screens use the same clock. Playback continues behind maximized and full-screen windows, including transparent terminals. This uses more power than pausing behind opaque windows. To opt back into per-screen pausing, set `pauseWhenCovered` to `true` in `package/contents/web/wallpaper.js` and reinstall. After a pause the screen goes directly to the current slot. The scene uses one model at a time, targets 30 frames per second and caps the canvas at about 2.07 megapixels per display.
-
-The framing is sampled over each motion cycle, including lunges and fin movements. The automatic camera fits the whole motion into the central 76.5% of the screen, with about 11.75% clearance at each end of the limiting dimension. The molecular models rotate as their parts move. Their motion is illustrative. Protein coordinates come from the Protein Data Bank entries [1MSO](https://www.rcsb.org/structure/1MSO), [3RGK](https://www.rcsb.org/structure/3RGK), [1A6M](https://www.rcsb.org/structure/1A6M), [3LYF](https://www.rcsb.org/structure/3LYF) and [5OPG](https://www.rcsb.org/structure/5OPG).
-
-## Portable web version
-
-Open `package/contents/web/index.html` in a recent WebGL 2 browser, or extract the web ZIP and open its `index.html`. Use plain drag, wheel and double-click here. Keep the directory structure intact. The same files can be used in a Linux wallpaper host that supports local HTML, JavaScript, WebGL 2 and gzip decompression streams. Window detection and input forwarding in this case depend on the host. Native desktop integration is currently for KDE Plasma 6.
-
-## Development
-
-All assets are included. From a repository checkout, use Node 22 or newer for the geometry and timing tests. The optional graphical preview uses PyQt6 with Qt Quick and Qt Test. A preview outside Plasma may lack permission to query the window list on Wayland.
+From a source checkout, use Node.js 22 or newer for geometry tests. Graphical checks require PyQt6 with Qt Quick and Qt Test.
 
 ```sh
 node tests/geometry.cjs
@@ -60,6 +95,8 @@ python3 desktop.py probe gallery
 python3 tools/pack.py
 ```
 
-The gallery writes previews to `.work/`. The packer builds the Linux archive and the standalone web archive in `build/`. To regenerate the compressed files from a sibling website checkout, run `node tools/import.cjs ../in-veritas`. Keep the rigs in this repository when importing. Their coral normals use the existing segment rotations to avoid a second mesh traversal.
+The gallery writes to `.work/`. The packer creates a Plasma archive and a portable web ZIP in `build/`. Other desktop hosts need local HTML, WebGL 2 and gzip decompression streams. Input and visibility detection depend on the host.
 
-For diagnostics, `python3 desktop.py logs` shows recent relevant messages from the Plasma user journal. A successful launch includes the model, canvas dimensions and WebGL status 0.
+To rebuild the included assets from a local In:Veritas checkout, run `node tools/import.cjs ../in-veritas`. Keep the animation rigs from this repository.
+
+</details>

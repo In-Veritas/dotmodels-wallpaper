@@ -14,6 +14,8 @@ class ArchiveTest(unittest.TestCase):
         with tarfile.open(root/'build/dotmodels-wallpaper-plasma6.tar.gz') as package:
             contents=package.getnames()
             self.assertIn('dotmodels-wallpaper/desktop.py',contents)
+            for doc in ['README.md','README.fr.md','docs/swimmers.gif','docs/detail.gif']:
+                self.assertIn('dotmodels-wallpaper/'+doc,contents)
             self.assertIn('dotmodels-wallpaper/package/metadata.json',contents)
             self.assertFalse(any('.work' in path or '.git' in path for path in contents))
             with zipfile.ZipFile(root/'build/dotmodels-wallpaper-web.zip') as archive:
