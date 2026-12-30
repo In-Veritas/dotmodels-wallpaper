@@ -4,9 +4,11 @@
 
 Un fond d’écran animé pour **KDE Plasma 6**. Regardez une baleine bleue traverser votre bureau, faites-la pivoter à la souris, puis regardez sa silhouette s’effacer à mesure que le modèle suivant prend forme.
 
-![Une baleine bleue s’efface, puis une orque et un requin-baleine en train de se nourrir prennent forme](docs/swimmers.gif)
+![Une orque laisse place à une baleine à bosse pendant que le curseur ouvre et réduit Dolphin sur le bureau Plasma](docs/swimmers.gif)
 
-*Baleine bleue → orque → requin-baleine. Les transitions sont accélérées dans les aperçus. Sur votre bureau, le modèle change toutes les cinq minutes.*
+[Voir les six modèles à 60 images par seconde](https://gabrielverite.com/assets/images/projects/dotmodels-wallpaper.mp4) · 30 secondes
+
+*L’aperçu associe le rendu du fond d’écran à un bureau Plasma simulé. Les changements de modèle sont accélérés. Sur votre bureau, ils ont lieu toutes les cinq minutes. Vos raccourcis, vos fenêtres et votre tableau de bord restent en place.*
 
 J’ai créé les premiers de ces nuages de points pour [Dotmodels](https://github.com/In-Veritas/dotmodels) avant de les intégrer à [mon site](https://gabrielverite.com). Pour le fond d’écran, j’ai gardé les modèles et quelques particules qui dérivent dans l’eau. Tout fonctionne hors ligne, y compris l’animation 3D.
 
@@ -55,9 +57,9 @@ La vue se réinitialise à chaque changement de modèle. Le cadrage automatique 
 
 ## Des récifs aux protéines
 
-![Deux poissons-clowns laissent place à un corail torche Dragon Soul, puis les chaînes de l’insuline se dessinent et se colorent](docs/detail.gif)
+![Le terminal se ferme sur un corail torche. La souris fait pivoter l’insuline, puis une colonie de Xenia palpite derrière le gestionnaire de fichiers.](docs/detail.gif)
 
-*Poissons-clowns de Darwin → corail torche Dragon Soul → insuline.*
+*Corail torche Dragon Soul → insuline → Xenia pulsatile.*
 
 La collection compte **17 scènes**. Elles défilent toutes dans un ordre aléatoire avant le début du cycle suivant. Les écrans partagent la même horloge et restent synchronisés, même après une pause.
 

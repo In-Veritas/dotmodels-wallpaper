@@ -4,9 +4,11 @@
 
 A live wallpaper for **KDE Plasma 6**. Watch a blue whale swim across your desktop, turn it around with your mouse, then let it dissolve into the next model.
 
-![A blue whale fades out as an orca takes shape, followed by a feeding whale shark](docs/swimmers.gif)
+![An orca gives way to a humpback whale as the pointer opens and minimises Dolphin on the Plasma desktop](docs/swimmers.gif)
 
-*Blue whale → orca → whale shark. The previews speed up the transitions. On your desktop, the model changes every five minutes.*
+[Watch all six models at 60 fps](https://gabrielverite.com/assets/images/projects/dotmodels-wallpaper.mp4) · 30 seconds
+
+*The preview combines the wallpaper renderer with a simulated Plasma desktop. It speeds up the five-minute interval between models. The wallpaper leaves your shortcuts, windows and panel alone.*
 
 I built the first of these point clouds for [Dotmodels](https://github.com/In-Veritas/dotmodels) and put them on [my website](https://gabrielverite.com). This version leaves just the models and a few drifting particles. Everything runs locally, including the 3D animation.
 
@@ -55,9 +57,9 @@ Each model starts with a fresh camera. The automatic framing accounts for the fu
 
 ## From reefs to proteins
 
-![Two clownfish give way to a Dragon Soul torch coral, then insulin appears and its chains gain colour](docs/detail.gif)
+![A terminal closes to reveal a torch coral. A mouse drag turns insulin, then a colony of Xenia pulses behind the file manager.](docs/detail.gif)
 
-*Darwin clownfish → Dragon Soul torch coral → insulin.*
+*Dragon Soul torch coral → insulin → pulsing Xenia.*
 
 The collection includes **17 scenes**. Each round plays them all in a shuffled order. The screens share a clock, so they stay in sync even after a pause.
 
